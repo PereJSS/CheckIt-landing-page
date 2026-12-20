@@ -1,11 +1,11 @@
 # CheckIt — Landing Page Enterprise B2B
 
-> **Inmutabilidad y Validez Legal en Cada Inspección B2B.**  
-> Plataforma tecnológica que transforma las fotografías de entrada, salida y siniestros en **pruebas periciales legalmente inalterables** para aseguradoras, gestoras de patrimonio, despachos jurídicos y constructoras.
+> **Pruebas Admisibles y Verificables en Cada Inspección.**  
+> Plataforma tecnológica que transforma las fotografías de entrada, salida y siniestros en **pruebas con fecha e integridad comprobables** para aseguradoras, gestoras de patrimonio, despachos jurídicos y constructoras.
 
 [![Vercel App](https://img.shields.io/badge/App_en_Producción-pfm--check--it.vercel.app-blue?style=for-the-badge&logo=vercel)](https://pfm-check-it.vercel.app/login)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-CheckIt--landing--page-181717?style=for-the-badge&logo=github)](https://github.com/PereJSS/CheckIt-landing-page)
-[![Legal Compliance](https://img.shields.io/badge/Compliance-eIDAS%20%7C%20Ley%2059%2F2003-emerald?style=for-the-badge&logo=shield)](https://pfm-check-it.vercel.app/login)
+[![Sellado](https://img.shields.io/badge/Sellado-SHA--256%20%7C%20RFC%203161-emerald?style=for-the-badge&logo=shield)](https://pfm-check-it.vercel.app/login)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
@@ -14,13 +14,13 @@
 
 ## 🎯 ¿Qué es CheckIt?
 
-El 40% de los partes con fotos enviadas por WhatsApp o correo se desestiman en siniestros y disputas contractuales por falta de trazabilidad temporal y por la facilidad de editar los metadatos EXIF.
+Una foto enviada por WhatsApp o correo es fácil de discutir: no demuestra cuándo se hizo ni que nadie la haya editado.
 
-**CheckIt** resuelve esta vulnerabilidad actuando como un **notario digital automatizado**:
-1. **Captura in situ sin intermediación**: La fotografía se sella criptográficamente desde el sensor de la cámara móvil.
-2. **Sello Temporal Notarial RFC 3161 (TSA)**: Certificación de fecha y hora inmutables por una autoridad de tiempo oficial.
-3. **Firma Pericial Cualificada X.509**: Garantía de integridad que invalida cualquier intento de alteración de píxeles o recorte.
-4. **Dictamen Pericial PDF con QR Judicial**: Documento vinculante emitido en segundos con valor de prueba documental plena ante tribunales y reaseguradoras.
+**CheckIt** añade a cada foto datos que cualquiera puede comprobar:
+1. **Huella SHA-256**: el móvil la calcula antes de subir la foto y el servidor la comprueba al recibirla.
+2. **Sello de tiempo RFC 3161 (TSA)**: una autoridad externa acredita que la foto ya existía en esa fecha y hora.
+3. **Firma digital X.509**: si alguien modifica el acta, la firma deja de ser válida. No es una firma cualificada eIDAS.
+4. **Acta en PDF y verificación pública**: quien recibe el acta puede comprobar las fotos sin cuenta.
 
 ---
 
@@ -30,36 +30,36 @@ Esta landing page ha sido desarrollada con un estándar estético y funcional de
 
 ### 1. Command Center Hero & HUD Forense
 - Visualizador en tiempo real con reloj sincronizado en CET.
-- Simulador de manipulación en vivo que demuestra la reacción de la firma X.509 al detectar alteraciones.
+- Simulador de manipulación en vivo que muestra cómo la huella deja de coincidir si la foto cambia.
 - Fondo ambiental 3D con retícula en perspectiva y esferas reflectantes de cromo y cristal líquido.
 
 ### 2. Escáner Forense Interactivo (`ForensicScannerHero.jsx`)
-- Simulación interactiva de análisis forense digital.
-- Inspección de capas criptográficas (Hash SHA-256, estampa TSA, certificado pericial y geolocalización blindada).
+- Comparación interactiva entre una foto común y una sellada.
+- Muestra la huella SHA-256, el sello de tiempo y la firma del acta.
 
 ### 3. Demostración 3D Sincronizada con Vídeo (`#showcase-video`)
 - Reproductor de vídeo integrado con barra de progreso reactiva.
-- Navegación interactiva por 7 capítulos de la cadena de custodia (Activo 3D, Campo, Criptografía, Auditoría, TSA, Dictamen y Red B2B).
+- Navegación interactiva por 7 capítulos de la cadena de custodia (Activo 3D, Campo, Huella, Manifiesto, TSA, Acta y Verificación).
 - Controles de reproducción, silenciado y reinicio fluido.
 
 ### 4. Product Tour Interactivo Multi-Rol (`#tour-producto`)
 - **Para el Gestor (Panel Web)**: Monitorización centralizada de expedientes en tiempo real con descarga de PDF en 1 clic.
-- **Para el Técnico (PWA Móvil)**: Modo 100% offline para sótanos y garajes, y cámara con modo *Ghosting* para superponer encuadres de check-in vs check-out.
-- **Para el Peritaje (Dictamen Jurídico)**: Estructura oficial del informe pericial con QR de verificación pública.
+- **Para el Técnico (PWA Móvil)**: Captura sin conexión para sótanos y garajes. La cámara *ghosting* está prevista, todavía no existe.
+- **El Acta (PDF)**: Estructura del informe firmado y su verificación pública.
 
-### 5. Calculadora de ROI B2B Adaptativa por Sectores (`#calculadora-roi`)
-Herramienta de amortización dinámica que adapta tanto los sliders y magnitudes económicas como los textos explicativos a la realidad de 4 industrias:
-- **Seguros & Peritajes**: Detección de fraude de preexistencias, vulnerabilidades EXIF en WhatsApp y sobrepagos defensivos evitables.
-- **Legal & Despachos**: Prevención de impugnaciones judiciales (arts. 326 y 384 LEC), reducción de sobrecostes por actas notariales presenciales y valor probatorio pleno.
-- **Inmobiliario & SOCIMIs**: Recuperación del 100% de fianzas legítimas, cámara ghosting para antes/después idéntico y eliminación de reparaciones imputadas al propietario.
-- **Construcción & Obras**: Bitácora criptográfica previa al sellado de pladur/forjados, delimitación de responsabilidades entre gremios y liberación ágil de certificaciones de pago.
+### 5. Calculadora de Importe en Disputa por Sectores (`#calculadora-roi`)
+Estimación orientativa que adapta tanto los sliders y magnitudes económicas como los textos explicativos a la realidad de 4 industrias:
+- **Seguros & Peritajes**: Preexistencias, fotos de WhatsApp sin fecha fiable y pagos por falta de prueba.
+- **Legal & Despachos**: Fotografías admisibles y verificables ante una impugnación (arts. 326 y 384 LEC). No sustituye a un notario ni a un perito.
+- **Inmobiliario & SOCIMIs**: El mismo checklist a la entrada y a la salida para justificar retenciones de fianza.
+- **Construcción & Obras**: Registro fotográfico previo al cierre de pladur y forjados, y del estado de la zona antes de cada gremio.
 
-### 6. Simulador Visual de Certificación Notarial (`#simulador`)
+### 6. Simulador Visual del Sellado (`#simulador`)
 - Prueba en vivo con casos precargados (filtración de agua, cerradura forzada, grieta estructural) o subiendo cualquier imagen desde el dispositivo del usuario.
-- Generación visual instantánea del certificado con hash SHA-256, sello TSA y dictamen pericial emitido.
+- Ejemplo visual de una evidencia. Es una demostración: la imagen no se sube y no se emite ningún sello.
 
 ### 7. Asistente Interactivo Checky (`CheckyMascot.jsx`)
-- Mascota animada con expresiones dinámicas, tips periciales y atajos rápidos a las diferentes secciones de la plataforma.
+- Mascota animada con expresiones dinámicas, consejos y atajos rápidos a las diferentes secciones de la plataforma.
 
 ---
 
@@ -71,7 +71,7 @@ Herramienta de amortización dinámica que adapta tanto los sliders y magnitudes
 | **Tooling** | Vite 8.3 | Bundler ultra-rápido con Hot Module Replacement (HMR) |
 | **Estilos** | Tailwind CSS v4 + Vanilla CSS | Sistema de diseño de alta gama con variables HSL, gradientes y glassmorphism 3D |
 | **Iconografía** | Lucide React | Iconos vectoriales limpios y coherentes |
-| **Legal Tech** | RFC 3161 TSA / X.509 / SHA-256 | Protocolos criptográficos y estándares de firma digital probatoria |
+| **Legal Tech** | RFC 3161 TSA / X.509 / SHA-256 | Protocolos criptográficos y estándares de firma digital |
 
 ---
 
@@ -116,7 +116,7 @@ npm run preview
 ```text
 checkit-landing/
 ├── public/                     # Recursos estáticos públicos (vídeos, iconos, favicons)
-│   ├── video-bg.mp4            # Vídeo 3D de arquitectura pericial
+│   ├── video-bg.mp4            # Vídeo 3D del recorrido de una inspección
 │   └── ...
 ├── src/
 │   ├── components/             # Componentes modulares
@@ -138,11 +138,11 @@ checkit-landing/
 
 ## ⚖️ Marco Legal y Normativo
 
-CheckIt ha sido concebido para cumplir estrictamente con los estándares probatorios de la Unión Europea y el ordenamiento jurídico español:
-- **Reglamento (UE) Nº 910/2014 (eIDAS)**: Servicios de confianza para transacciones electrónicas.
-- **Ley 59/2003 y Ley 6/2020**: Firma electrónica y valor probatorio pleno equivalente al documento público.
-- **Ley de Enjuiciamiento Civil (LEC)**: Inversión de la carga de la prueba en sala (arts. 326, 384 y concordantes).
-- **RFC 3161**: Estándar de sellado de tiempo de Autoridades de Certificación Notarial (TSA).
+CheckIt usa estándares abiertos para que sus actas sean admisibles y verificables. No presta servicios de confianza cualificados y el valor de cada prueba lo decide el tribunal. Marco de referencia:
+- **Reglamento (UE) Nº 910/2014 (eIDAS)**: un sello de tiempo no cualificado es admisible como prueba, sin las presunciones del cualificado (art. 41).
+- **Ley 6/2020**: servicios electrónicos de confianza en España (derogó la Ley 59/2003).
+- **Ley de Enjuiciamiento Civil (LEC)**: documentos privados y soportes electrónicos como prueba (arts. 326 y 384).
+- **RFC 3161**: estándar de los sellos de tiempo emitidos por una autoridad de sellado (TSA).
 
 ---
 
