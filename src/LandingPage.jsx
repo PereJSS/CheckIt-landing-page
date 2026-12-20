@@ -401,7 +401,7 @@ export default function LandingPage() {
 
   // ── Video Showcase State & Chapters (Synchronized with 3D Video) ──
   const videoRef = useRef(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const [videoProgress, setVideoProgress] = useState(0);
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
@@ -480,6 +480,23 @@ export default function LandingPage() {
   ];
 
 
+  // El vídeo se descarga y arranca al llegar a él, y se para al salir. Si el visitante lo
+  // pausó o pidió menos movimiento en su sistema, no arranca solo.
+  const videoPausadoPorUsuario = useRef(false);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) video.pause();
+        else if (!videoPausadoPorUsuario.current) video.play().catch(() => {});
+      },
+      { threshold: 0.25 },
+    );
+    observador.observe(video);
+    return () => observador.disconnect();
+  }, []);
+
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     const current = videoRef.current.currentTime;
@@ -498,20 +515,16 @@ export default function LandingPage() {
     setActiveChapterIndex(index);
     if (videoRef.current) {
       videoRef.current.currentTime = videoChapters[index].time;
-      videoRef.current.play();
-      setIsVideoPlaying(true);
+      videoPausadoPorUsuario.current = false;
+      videoRef.current.play().catch(() => {});
     }
   };
 
   const toggleVideoPlayback = () => {
     if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsVideoPlaying(true);
-    } else {
-      videoRef.current.pause();
-      setIsVideoPlaying(false);
-    }
+    videoPausadoPorUsuario.current = !videoRef.current.paused;
+    if (videoRef.current.paused) videoRef.current.play().catch(() => {});
+    else videoRef.current.pause();
   };
 
   const toggleVideoMute = () => {
@@ -523,8 +536,8 @@ export default function LandingPage() {
   const restartVideo = () => {
     if (!videoRef.current) return;
     videoRef.current.currentTime = 0;
-    videoRef.current.play();
-    setIsVideoPlaying(true);
+    videoPausadoPorUsuario.current = false;
+    videoRef.current.play().catch(() => {});
     setActiveChapterIndex(0);
   };
 
@@ -1006,7 +1019,7 @@ export default function LandingPage() {
                 {/* Evidence Image with Active Laser Scanning Line */}
                 <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 h-52 sm:h-60 group">
                   <img
-                    src={`${import.meta.env.BASE_URL}checkout_room.png`}
+                    src={`${import.meta.env.BASE_URL}checkout_room.webp`}
                     alt="Evidencia Inmobiliaria CheckIt"
                     className="w-full h-full object-cover filter brightness-[0.92] contrast-[1.05]"
                   />
@@ -1177,7 +1190,11 @@ export default function LandingPage() {
                 <video
                   ref={videoRef}
                   src={`${import.meta.env.BASE_URL}video-bg.mp4`}
-                  autoPlay
+                  poster={`${import.meta.env.BASE_URL}video-poster.webp`}
+                  preload="none"
+                  aria-label="Animación del recorrido de una inspección en CheckIt"
+                  onPlay={() => setIsVideoPlaying(true)}
+                  onPause={() => setIsVideoPlaying(false)}
                   loop
                   muted={isVideoMuted}
                   playsInline

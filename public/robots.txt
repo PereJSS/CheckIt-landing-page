@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://perejss.github.io/CheckIt-landing-page/sitemap.xml

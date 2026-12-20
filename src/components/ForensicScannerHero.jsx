@@ -126,7 +126,7 @@ export default function ForensicScannerHero({ onCertifyAction }) {
           {/* ── BASE LAYER (LEFT): UNPROTECTED RAW PHOTO ── */}
           <div className="absolute inset-0 w-full h-full">
             <img
-              src={`${import.meta.env.BASE_URL}checkout_room.png`}
+              src={`${import.meta.env.BASE_URL}checkout_room.webp`}
               alt="Inspección Común sin CheckIt"
               className="w-full h-full object-cover filter brightness-[0.88] contrast-[0.95]"
               draggable={false}
@@ -158,7 +158,7 @@ export default function ForensicScannerHero({ onCertifyAction }) {
           >
             {/* Same room or checkin comparison with forensic enhancements */}
             <img
-              src={`${import.meta.env.BASE_URL}checkout_room.png`}
+              src={`${import.meta.env.BASE_URL}checkout_room.webp`}
               alt="Inspección Sellada con CheckIt"
               className="w-full h-full object-cover filter brightness-[0.98] contrast-[1.05]"
               draggable={false}
