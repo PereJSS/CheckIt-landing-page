@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Maximize2
 } from "lucide-react";
+import { CheckItEmblem } from "./CheckItLogo";
 import CheckyMascot from "./CheckyMascot";
 
 export default function ForensicScannerHero({ onCertifyAction }) {
@@ -202,11 +203,7 @@ export default function ForensicScannerHero({ onCertifyAction }) {
 
             {/* 3D Embossed Cryptographic Seal Stamp in Bottom Right */}
             <div className="absolute bottom-5 right-5 z-20 flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-cyan-400/50 shadow-2xl animate-fade-in pointer-events-none">
-              <img
-                src={`${import.meta.env.BASE_URL}crypto_seal.png`}
-                alt="Sello de CheckIt"
-                className="w-14 h-14 sm:w-16 sm:h-16 object-contain filter drop-shadow-[0_0_16px_rgba(6,182,212,0.6)] animate-pulse"
-              />
+              <CheckItEmblem className="w-12 h-12 sm:w-14 sm:h-14" />
               <div className="text-left">
                 <span className="text-[10px] uppercase font-bold text-cyan-400 font-mono block">
                   HUELLA Y SELLO DE TIEMPO

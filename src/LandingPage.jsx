@@ -55,14 +55,6 @@ function GithubIcon({ className = "w-5 h-5" }) {
   );
 }
 
-function LinkedinIcon({ className = "w-5 h-5" }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-    </svg>
-  );
-}
-
 // ── ROI Multi-Sector Configuration & Tailored Industry Data ──
 const ROI_SECTORS = {
   seguros: {
@@ -628,8 +620,6 @@ export default function LandingPage() {
   };
 
   const totalSaved = roiDisputes * roiCost;
-  const estimatedPlatformCost = Math.max(24, roiUnits * 2.5 * 12);
-  const paybackMultiplier = Math.max(1, Math.round(totalSaved / estimatedPlatformCost));
 
   return (
     <div className="min-h-screen text-slate-800 relative selection:bg-blue-600 selection:text-white overflow-hidden">
@@ -1953,12 +1943,6 @@ export default function LandingPage() {
                     <span>{currentRoiSector.savingsContextLabel}</span>
                     <strong className="text-white font-mono">{totalSaved.toLocaleString("es-ES")}€ / año</strong>
                   </div>
-                  <div className="flex justify-between text-slate-300">
-                    <span>Frente al coste estimado de CheckIt:</span>
-                    <span className="text-emerald-400 font-bold font-mono whitespace-nowrap">
-                      {paybackMultiplier} {paybackMultiplier === 1 ? "vez" : "veces"} el coste anual
-                    </span>
-                  </div>
                 </div>
 
                 <a
@@ -2230,11 +2214,7 @@ export default function LandingPage() {
                               </span>
                             </div>
                           </div>
-                          <img
-                            src={`${import.meta.env.BASE_URL}crypto_seal.png`}
-                            alt="Sello Criptográfico CheckIt"
-                            className="w-14 h-14 object-contain filter drop-shadow-[0_0_12px_rgba(6,182,212,0.5)] animate-stamp-pop shrink-0 hidden sm:block"
-                          />
+                          <CheckItEmblem className="w-12 h-12 animate-stamp-pop hidden sm:inline-flex" />
                         </div>
                       </>
                     )}
@@ -2332,70 +2312,12 @@ export default function LandingPage() {
       </section>
 
       {/* ── 8. FOOTER PROFESIONAL ── */}
-      <footer className="relative bg-slate-900 text-slate-300 pt-20 pb-12 border-t border-slate-800 overflow-hidden z-10">
+      <footer className="relative bg-slate-900 text-slate-300 py-12 border-t border-slate-800 overflow-hidden z-10">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-64 bg-blue-600/10 blur-3xl pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Recruiter Callout Box */}
-          <div className="rounded-3xl p-8 sm:p-12 mb-16 bg-slate-800/95 border border-slate-700/90 backdrop-blur-2xl shadow-2xl text-center max-w-4xl mx-auto">
-            <span className="px-3.5 py-1.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/40 text-xs font-mono font-bold uppercase tracking-wider inline-block mb-5">
-              Desarrollo Full-Stack & Visión de Producto
-            </span>
-
-            <h3 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-snug mb-4">
-              ¿Buscas un perfil capaz de diseñar productos robustos, intuitivos y orientados al negocio?
-            </h3>
-
-            <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 font-normal">
-              CheckIt demuestra capacidad para transformar un reto técnico y legal complejo en una
-              experiencia de usuario clara, moderna y de alto valor comercial para empresas.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="https://pfm-check-it.vercel.app/login"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold transition-all shadow-lg shadow-cyan-500/25 active:scale-95 whitespace-nowrap flex-shrink-0"
-              >
-                <ExternalLink className="w-5 h-5 flex-shrink-0" />
-                <span>Probar App</span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/pere-joan-sancho-su%C3%B1er-68a13a3a4/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all shadow-lg shadow-blue-600/30 active:scale-95 whitespace-nowrap flex-shrink-0"
-              >
-                <LinkedinIcon className="w-5 h-5 flex-shrink-0" />
-                <span>Conectar en LinkedIn</span>
-              </a>
-
-              <a
-                href="https://github.com/PereJSS"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-all shadow-lg active:scale-95 whitespace-nowrap flex-shrink-0"
-              >
-                <GithubIcon className="w-5 h-5 flex-shrink-0" />
-                <span>Perfil de GitHub</span>
-              </a>
-
-              <a
-                href="https://github.com/PereJSS/CheckIt-landing-page"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition-all whitespace-nowrap flex-shrink-0"
-              >
-                <FileCheck className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <span>Repositorio Landing Page</span>
-              </a>
-            </div>
-          </div>
-
           {/* Bottom Footer Credits */}
-          <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div className="flex items-center gap-3">
               <CheckItEmblem className="w-7 h-7" glow={false} />
               <span className="font-heading font-bold text-white tracking-tight">
