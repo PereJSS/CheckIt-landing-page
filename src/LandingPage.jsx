@@ -24,7 +24,6 @@ import {
   Check,
   Eye,
   Zap,
-  QrCode,
   Award,
   Scale,
   TrendingUp,
@@ -72,7 +71,7 @@ const ROI_SECTORS = {
     shortName: "Seguros",
     badge: "Aseguradoras, Gabinetes Periciales y Tramitadores",
     icon: ShieldCheck,
-    headline: "Neutraliza fraudes, partes con fotos manipuladas y sobrecostes en peritajes contradictorios.",
+    headline: "Documenta cada siniestro con fotos selladas y reduce las discusiones sobre qué se vio y cuándo.",
     sliderUnits: {
       label: "Siniestros peritados o tramitados al año:",
       min: 10,
@@ -101,8 +100,8 @@ const ROI_SECTORS = {
       defaultVal: 750,
       helper: "Importe abonado sin cobertura real o gasto en peritajes contradictorios por falta de prueba sólida.",
     },
-    savingsSubtitle: "Indemnizaciones fraudulentas y peritajes contradictorios que dejas de perder gracias a la solidez probatoria de CheckIt.",
-    savingsContextLabel: "Pérdidas por fraude y peritaje mitigadas:",
+    savingsSubtitle: "Importe anual de los siniestros que hoy discutes sin una prueba verificable, según los datos que introduces.",
+    savingsContextLabel: "Importe en disputa al año:",
     lossesTitle: "Pérdidas típicas en el Sector Asegurador",
     losses: [
       {
@@ -112,31 +111,31 @@ const ROI_SECTORS = {
       },
       {
         title: "Fotos de WhatsApp con metadatos EXIF alterados",
-        desc: "Las imágenes enviadas por chat pierden trazabilidad de origen y su fecha/hora EXIF se puede falsear en segundos con apps gratuitas, impidiendo verificar la cobertura temporal.",
+        desc: "Las imágenes enviadas por chat suelen perder los metadatos de origen, y la fecha EXIF se puede cambiar con aplicaciones gratuitas: no basta para demostrar cuándo se hicieron.",
         tag: "Vulnerabilidad EXIF",
       },
       {
-        title: "Sobrepagos defensivos por falta de contra-peritaje fehaciente",
-        desc: "Al carecer de una prueba inexpugnable, la aseguradora prefiere indemnizar 600€-1.500€ antes que asumir las costas procesales de un arbitraje o litigio prolongado.",
+        title: "Pagos por no poder demostrar el estado previo",
+        desc: "Sin una prueba que se pueda comprobar, a menudo compensa indemnizar antes que asumir el coste y la duración de un litigio.",
         tag: "Sobrepagos forzados",
       },
     ],
     solutionsTitle: "Soluciones que aporta CheckIt",
     solutions: [
       {
-        title: "Sello Temporal Notarial RFC 3161 in situ",
-        desc: "Fecha y hora oficiales emitidas por Autoridad de Sellado de Tiempo (TSA). Es técnicamente inviable simular que un siniestro ocurrió dentro del periodo de cobertura de la póliza.",
-        tag: "Fecha cierta notarial",
+        title: "Sello de tiempo RFC 3161 en cada foto",
+        desc: "Una autoridad de sellado de tiempo (TSA) externa acredita que la foto ya existía en esa fecha y hora. Cualquiera puede comprobarlo sin fiarse de CheckIt.",
+        tag: "Fecha verificable",
       },
       {
-        title: "Detección forense de manipulación y firma X.509",
-        desc: "La evidencia se sella criptográficamente desde el sensor de la cámara. Cualquier recorte o edición de píxeles rompe inmediatamente el certificado pericial.",
-        tag: "Integridad blindada",
+        title: "Cualquier cambio en la foto se detecta",
+        desc: "El móvil calcula la huella SHA-256 de la foto y el servidor la comprueba al recibirla. Si después se recorta o se edita, la huella deja de coincidir.",
+        tag: "Integridad comprobable",
       },
       {
-        title: "Dictamen pericial PDF admitido sin contradicción",
-        desc: "Emisión instantánea de informe con código QR de verificación pública aceptado de inmediato por reaseguradoras y juzgados sin necesidad de peritajes externos adicionales.",
-        tag: "Resolución en 1 clic",
+        title: "Acta en PDF firmada y verificable",
+        desc: "El informe reúne fotos, huellas y sellos con firma digital X.509. El paquete probatorio permite a un perito repetir las comprobaciones por su cuenta.",
+        tag: "Descarga en 1 clic",
       },
     ],
   },
@@ -146,7 +145,7 @@ const ROI_SECTORS = {
     shortName: "Legal",
     badge: "Abogados, Procuradores y Administradores Concursales",
     icon: Scale,
-    headline: "Blinda tus demandas y defensas con prueba documental plena admitida en sala sin riesgo de tacha.",
+    headline: "Aporta fotografías admisibles y verificables, con fecha e integridad que la otra parte puede comprobar.",
     sliderUnits: {
       label: "Expedientes con carga probatoria al año:",
       min: 5,
@@ -175,42 +174,42 @@ const ROI_SECTORS = {
       defaultVal: 450,
       helper: "Minutas extraordinarias de notaría de presencia, peritos informáticos judiciales o riesgo de condena en costas.",
     },
-    savingsSubtitle: "Actas notariales presenciales, peritajes externos y riesgos de desestimación judicial que eliminas con CheckIt.",
-    savingsContextLabel: "Costes procesales y periciales ahorrados:",
+    savingsSubtitle: "Importe anual de las pruebas que hoy te cuestionan, según los datos que introduces. CheckIt no sustituye a un notario ni a un perito.",
+    savingsContextLabel: "Coste de las pruebas cuestionadas al año:",
     lossesTitle: "Pérdidas típicas en Litigación y Ámbito Legal",
     losses: [
       {
         title: "Impugnación de pruebas digitales (Arts. 326 y 384 LEC)",
-        desc: "La contraparte tacha pantallazos o fotos impresas alegando alterabilidad, obligando al cliente a contratar peritos informáticos de 800€-1.500€ para ratificar la prueba.",
+        desc: "La contraparte tacha pantallazos o fotos impresas alegando alterabilidad, y puede hacer falta un perito informático para defender la prueba.",
         tag: "Tacha procesal",
       },
       {
-        title: "Sobrecoste y demora de actas notariales de presencia",
-        desc: "Desplazar a un notario para dar fe de humedades, obras o desahucios cuesta entre 250€ y 600€ por visita y demora la interposición de medidas cautelares urgentes varios días.",
-        tag: "Lentitud notarial",
+        title: "Coste y espera del acta notarial de presencia",
+        desc: "Llevar a un notario a cada visita tiene un coste y unos plazos difíciles de asumir en inspecciones rutinarias.",
+        tag: "Coste y plazos",
       },
       {
         title: "Riesgo de condena en costas por debilidad probatoria",
-        desc: "Demandas de daños por incumplimiento o rescisión contractual se pierden si no se demuestra de manera fehaciente qué estado exacto existía en una fecha concreta.",
+        desc: "Demandas de daños por incumplimiento o rescisión contractual se complican si no se demuestra de manera fehaciente qué estado exacto existía en una fecha concreta.",
         tag: "Riesgo de costas",
       },
     ],
     solutionsTitle: "Soluciones que aporta CheckIt",
     solutions: [
       {
-        title: "Fuerza Probatoria Plena (eIDAS & Ley 59/2003)",
-        desc: "El dictamen incorpora firma electrónica cualificada y sello de tiempo de prestador de servicios de confianza cualificado, invirtiendo la carga de la prueba en sala.",
-        tag: "Valor probatorio pleno",
+        title: "Prueba admisible y verificable",
+        desc: "El acta lleva firma digital X.509 y sello de tiempo RFC 3161. No son servicios cualificados eIDAS: se aporta como prueba y la valora el tribunal.",
+        tag: "Admisible",
       },
       {
-        title: "QR de cotejo judicial directo para magistrados",
-        desc: "El tribunal o el letrado de la administración de justicia puede escanear el QR del documento y verificar en tiempo real el hash SHA-256 sin requerir perito en sala.",
-        tag: "Verificación judicial",
+        title: "Verificación pública sin cuenta",
+        desc: "Quien reciba el acta puede comprobar una foto en la página de verificación con los datos del documento. La huella se calcula en su navegador.",
+        tag: "Verificación abierta",
       },
       {
-        title: "Sustitución ágil del acta notarial presencial",
-        desc: "Cualquier técnico, letrado o perito levanta acta pericial certificada en campo en 2 minutos por un coste marginal (<3€), agilizando medidas cautelares en el mismo día.",
-        tag: "Inmediatez en sala",
+        title: "Documentación el mismo día de la visita",
+        desc: "El técnico hace las fotos en la visita y el acta firmada se descarga después desde el panel. Complementa al acta notarial, no la reemplaza.",
+        tag: "Agilidad",
       },
     ],
   },
@@ -220,7 +219,7 @@ const ROI_SECTORS = {
     shortName: "Inmobiliario",
     badge: "Property Managers, Build-to-Rent y Gestoras de Patrimonio",
     icon: Building2,
-    headline: "Recupera las fianzas legítimas y elimina las reparaciones que hoy asume el propietario.",
+    headline: "Documenta la entrada y la salida para justificar cada retención de fianza.",
     sliderUnits: {
       label: "Número de unidades gestionadas:",
       min: 5,
@@ -249,13 +248,13 @@ const ROI_SECTORS = {
       defaultVal: 280,
       helper: "Pintura, parqué rayado, roturas o fontanería que el gestor acaba pagando por falta de prueba comparativa.",
     },
-    savingsSubtitle: "Fianzas legítimas e indemnizaciones de inquilinos que dejas de perder gracias a las actas comparativas blindadas de CheckIt.",
-    savingsContextLabel: "Fianzas y reparaciones recuperadas:",
+    savingsSubtitle: "Importe anual de los desperfectos que hoy cuesta justificar, según los datos que introduces.",
+    savingsContextLabel: "Importe en disputa al año:",
     lossesTitle: "Pérdidas típicas en Gestión Inmobiliaria",
     losses: [
       {
         title: "El inquilino alega que 'ya estaba roto al entrar'",
-        desc: "Sin un acta fotográfica sellada el día de entrega de llaves, los arbitrajes de consumo obligan a reintegrar la fianza íntegra y el propietario paga la reparación.",
+        desc: "Sin un acta fotográfica sellada el día de entrega de llaves, es difícil demostrar que el daño no estaba, y la reparación acaba pagándola el propietario.",
         tag: "Fianzas perdidas",
       },
       {
@@ -272,19 +271,19 @@ const ROI_SECTORS = {
     solutionsTitle: "Soluciones que aporta CheckIt",
     solutions: [
       {
-        title: "Cámara Ghosting: Check-in vs Check-out idénticos",
-        desc: "La app superpone la silueta semitransparente de la foto de entrada para repetir exactamente el mismo ángulo al salir, evidenciando el daño de forma indiscutible.",
-        tag: "Mismo encuadre",
+        title: "El mismo checklist a la entrada y a la salida",
+        desc: "Cada inmueble tiene su plantilla de estancias y puntos, con fotos obligatorias donde hagan falta, para revisar lo mismo las dos veces.",
+        tag: "Mismos puntos",
       },
       {
-        title: "Anexo contractual certificado con hash SHA-256",
-        desc: "El informe de entrega de llaves se estampa con sello temporal y se anexa digitalmente al contrato, blindando legalmente la posterior retención de fianza.",
-        tag: "Blindaje contractual",
+        title: "Acta de entrega con huella SHA-256",
+        desc: "El acta de la entrega de llaves lleva firma y sello de tiempo. Puedes adjuntarla al contrato para respaldar una futura retención.",
+        tag: "Respaldo documental",
       },
       {
-        title: "Cero fricción: cierre de disputas en 24 horas",
-        desc: "Al presentar al inquilino saliente el dictamen con firma pericial y sello notarial, el 94% de las retenciones se aceptan de mutuo acuerdo sin arbitrajes.",
-        tag: "Resolución inmediata",
+        title: "Conversaciones con pruebas delante",
+        desc: "Enseñar al inquilino fotos fechadas y verificables de la entrada y la salida facilita llegar a un acuerdo.",
+        tag: "Menos discusión",
       },
     ],
   },
@@ -294,7 +293,7 @@ const ROI_SECTORS = {
     shortName: "Construcción",
     badge: "Promotoras, Constructoras y Direcciones Facultativas",
     icon: Briefcase,
-    headline: "Certifica hitos de obra, vicios ocultos y remates sin disputas cruzadas entre subcontratas.",
+    headline: "Documenta hitos de obra, instalaciones ocultas y remates con fotos fechadas y verificables.",
     sliderUnits: {
       label: "Obras, proyectos o reformas al año:",
       min: 1,
@@ -323,8 +322,8 @@ const ROI_SECTORS = {
       defaultVal: 950,
       helper: "Coste de rehacer remates defectuosos, demoras de recepción provisional o reclamaciones de garantía decenal.",
     },
-    savingsSubtitle: "Retrabajos cruzados entre gremios y penalizaciones por demora que eliminas mediante la bitácora criptográfica de CheckIt.",
-    savingsContextLabel: "Sobrecostes y penalizaciones evitadas:",
+    savingsSubtitle: "Importe anual de los desacuerdos que hoy discutes sin prueba, según los datos que introduces.",
+    savingsContextLabel: "Importe en disputa al año:",
     lossesTitle: "Pérdidas típicas en Obras y Construcción",
     losses: [
       {
@@ -346,19 +345,19 @@ const ROI_SECTORS = {
     solutionsTitle: "Soluciones que aporta CheckIt",
     solutions: [
       {
-        title: "Bitácora Criptográfica de Fases Ocultas",
-        desc: "Registro fotográfico inmutable con coordenadas GPS y sello de tiempo justo antes del sellado de falsos techos, forjados e instalaciones bajo tubo.",
+        title: "Registro de lo que va a quedar tapado",
+        desc: "Fotos con huella y sello de tiempo justo antes de cerrar falsos techos, forjados e instalaciones bajo tubo.",
         tag: "Prueba pre-cerramiento",
       },
       {
-        title: "Recepción de zona firmada por subcontratistas",
-        desc: "Cada gremio inspecciona y firma en la app móvil el estado en el que recibe la zona de trabajo antes de iniciar su labor, delimitando responsabilidades.",
-        tag: "Delimitación de culpa",
+        title: "Estado de la zona antes de cada gremio",
+        desc: "Una inspección antes de que entre cada gremio deja constancia de cómo recibe la zona de trabajo.",
+        tag: "Responsabilidades claras",
       },
       {
-        title: "Liberación inmediata de certificaciones bancarias",
-        desc: "Informes oficiales PDF con sello RFC 3161 que justifican documentalmente los hitos ejecutados ante promotores y entidades financieras sin demoras.",
-        tag: "Liquidez sin demoras",
+        title: "Respaldo para las certificaciones de obra",
+        desc: "Actas en PDF con sello RFC 3161 para documentar los hitos ejecutados ante promotores y entidades financieras.",
+        tag: "Hitos documentados",
       },
     ],
   },
@@ -415,7 +414,7 @@ export default function LandingPage() {
       title: "Activo Inmobiliario 3D",
       shortTitle: "Activo 3D",
       subtitle: "Asignación Digital",
-      desc: "El inmueble se modela y asigna sobre la matriz geométrica del sistema con control de acceso perimetral.",
+      desc: "El gestor da de alta el inmueble y asigna la inspección a un técnico.",
       icon: Building2,
       badge: "00:00 • Activo"
     },
@@ -425,7 +424,7 @@ export default function LandingPage() {
       title: "Inspección In Situ",
       shortTitle: "Inspección",
       subtitle: "Verificación de Daños",
-      desc: "El operario captura las evidencias en campo con encuadre guiado y geolocalización verificada.",
+      desc: "El técnico hace las fotos siguiendo el checklist del inmueble.",
       icon: Eye,
       badge: "00:02 • Campo"
     },
@@ -434,18 +433,18 @@ export default function LandingPage() {
       time: 3.2,
       title: "Criptografía SHA-256",
       shortTitle: "Hash SHA-256",
-      subtitle: "Huella Digital Inmutable",
-      desc: "Haces láser criptográficos sellan la huella hash de la imagen en el mismo milisegundo de la captura.",
+      subtitle: "Huella digital",
+      desc: "El móvil calcula la huella SHA-256 de cada foto antes de subirla.",
       icon: Zap,
       badge: "00:03 • Hash"
     },
     {
       id: "padlock",
       time: 4.6,
-      title: "Candado de Cristal & PDF",
-      shortTitle: "Candado PDF",
-      subtitle: "Blindaje Criptográfico",
-      desc: "El informe de evidencias queda encapsulado dentro de un contenedor digital imposible de vulnerar.",
+      title: "Manifiesto sellado",
+      shortTitle: "Manifiesto",
+      subtitle: "Integridad del conjunto",
+      desc: "Al completar la inspección, todas las huellas se unen en un manifiesto: si cambia una foto, se nota.",
       icon: Lock,
       badge: "00:05 • Custodia"
     },
@@ -454,30 +453,30 @@ export default function LandingPage() {
       time: 5.8,
       title: "Sello Temporal RFC 3161",
       shortTitle: "Sello TSA",
-      subtitle: "Autoridad Notarial TSA",
-      desc: "Estampado de fecha y hora oficial inalterable que prueba ante cualquier tribunal cuándo ocurrió el siniestro.",
+      subtitle: "Autoridad de sellado (TSA)",
+      desc: "Una autoridad externa acredita que esas fotos ya existían en esa fecha y hora.",
       icon: Clock,
       badge: "00:06 • Tiempo"
     },
     {
       id: "certificate",
       time: 7.2,
-      title: "Dictamen Pericial X.509",
-      shortTitle: "Dictamen Legal",
-      subtitle: "Firma Jurídica Oficial",
-      desc: "Emisión del certificado con sello pericial admitido de inmediato por aseguradoras y juzgados.",
+      title: "Acta con firma X.509",
+      shortTitle: "Acta firmada",
+      subtitle: "Firma digital",
+      desc: "El PDF reúne fotos, huellas y sellos, con firma digital.",
       icon: Award,
-      badge: "00:07 • Dictamen"
+      badge: "00:07 • Acta"
     },
     {
       id: "network",
       time: 8.6,
-      title: "Red de Custodia Distribuida",
-      shortTitle: "Red Custodia",
-      subtitle: "Inmutabilidad en Cadena",
-      desc: "Eslabones de cristal interconectan los activos en una cadena de bloques auditada e inviolable.",
+      title: "Verificación independiente",
+      shortTitle: "Verificación",
+      subtitle: "Comprobable por terceros",
+      desc: "Quien reciba el acta puede comprobar las fotos por su cuenta.",
       icon: Network,
-      badge: "00:08 • Red B2B"
+      badge: "00:08 • Verificación"
     }
   ];
 
@@ -536,10 +535,10 @@ export default function LandingPage() {
     title: "Filtración en Techo de Oficina",
     zone: "Edificio Castellana 184 • Planta 3",
     date: "14 Septiembre 2026 • 11:42 CET",
-    status: "100% Inalterable",
+    status: "Ejemplo de demostración",
     inspector: "Carlos Méndez",
     imageTheme: "gotera",
-    legalProof: "Aceptado por Aseguradora sin objeción",
+    legalProof: "Huella y sello de tiempo comprobables",
   });
 
   const [isCertifying, setIsCertifying] = useState(false);
@@ -565,12 +564,12 @@ export default function LandingPage() {
       setSelectedIncident({
         id: `INC-${Math.floor(1000 + Math.random() * 9000)}`,
         title: file.name.replace(/\.[^/.]+$/, ""),
-        zone: "Ubicación Georreferenciada en Campo",
+        zone: "Imagen de tu dispositivo",
         date: "Hoy • " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + " CET",
-        status: "Sello Notarial Emitido",
-        inspector: "Técnico Certificado CheckIt",
+        status: "Ejemplo de demostración",
+        inspector: "Técnico de ejemplo",
         imageTheme: "custom",
-        legalProof: "Huella y Sello Temporal Registrados",
+        legalProof: "Simulación: no se ha subido ni sellado",
       });
       setIsCertifying(false);
     }, 800);
@@ -582,30 +581,30 @@ export default function LandingPage() {
       title: "Filtración en Techo de Oficina",
       zone: "Torre Castellana 184 • Planta 3",
       date: "14 Sep 2026 • 11:42 CET",
-      status: "100% Inalterable",
+      status: "Ejemplo de demostración",
       inspector: "Carlos Méndez",
       imageTheme: "gotera",
-      legalProof: "Aceptado por Aseguradora sin objeción",
+      legalProof: "Huella y sello de tiempo comprobables",
     },
     {
       id: "INC-4030",
       title: "Cerradura de Acceso Forzada",
       zone: "Residencial Las Rozas • Portal B",
       date: "14 Sep 2026 • 09:15 CET",
-      status: "100% Inalterable",
+      status: "Ejemplo de demostración",
       inspector: "Elena Rubio",
       imageTheme: "cerradura",
-      legalProof: "Validez Pericial para Atestado Policial",
+      legalProof: "Huella y sello de tiempo comprobables",
     },
     {
       id: "INC-4031",
       title: "Grieta en Muro Estructural",
       zone: "Nave Logística Getafe • Bahía 4",
       date: "13 Sep 2026 • 17:30 CET",
-      status: "100% Inalterable",
+      status: "Ejemplo de demostración",
       inspector: "Carlos Méndez",
       imageTheme: "grieta",
-      legalProof: "Garantía Decenal Bloqueada",
+      legalProof: "Huella y sello de tiempo comprobables",
     },
   ];
 
@@ -876,24 +875,24 @@ export default function LandingPage() {
 
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-xs font-semibold text-blue-900 shadow-xs whitespace-nowrap">
                   <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
-                  <span>eIDAS & Ley 59/2003</span>
+                  <span>SHA-256 + RFC 3161</span>
                 </div>
               </div>
 
               {/* Main Headline */}
               <h1 className="font-heading font-extrabold text-4xl sm:text-5xl xl:text-6xl text-slate-900 tracking-tight leading-[1.12]">
-                Inmutabilidad y{" "}
+                Pruebas{" "}
                 <span className="bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-600 bg-clip-text text-transparent">
-                  Validez Legal
+                  Admisibles y Verificables
                 </span>{" "}
-                en Cada Inspección B2B.
+                en Cada Inspección.
               </h1>
 
               {/* Subtitle */}
               <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed font-normal">
-                La plataforma enterprise que transforma las fotografías de entrada, salida y siniestro en{" "}
-                <strong className="font-semibold text-slate-900">pruebas periciales legalmente inalterables</strong>.
-                Blindamos a socimis, gestoras de patrimonio y aseguradoras frente a fraudes y disputas de fianza.
+                La plataforma que convierte las fotografías de entrada, salida y siniestro en{" "}
+                <strong className="font-semibold text-slate-900">pruebas con fecha e integridad comprobables</strong>.
+                Para gestoras, socimis y aseguradoras que necesitan demostrar cómo estaba un inmueble y cuándo.
               </p>
 
               {/* Action Buttons */}
@@ -933,7 +932,7 @@ export default function LandingPage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200/70 text-xs text-slate-600">
                 <div className="flex items-center gap-1.5 font-medium">
                   <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">✓</span>
-                  <span>SHA-256 en 12ms</span>
+                  <span>Huella SHA-256</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-medium">
                   <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">✓</span>
@@ -941,11 +940,11 @@ export default function LandingPage() {
                 </div>
                 <div className="flex items-center gap-1.5 font-medium">
                   <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">✓</span>
-                  <span>100% Offline</span>
+                  <span>Captura sin conexión</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-medium">
                   <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">✓</span>
-                  <span>Dictamen X.509</span>
+                  <span>Firma X.509</span>
                 </div>
               </div>
 
@@ -958,7 +957,7 @@ export default function LandingPage() {
                 <CheckyMascot
                   size="sm"
                   showSpeech={true}
-                  speechText="¡Activo blindado! Haz clic en la tarjeta o prueba la app en vivo."
+                  speechText="¡Foto sellada! Haz clic en la tarjeta o entra en la app."
                 />
               </div>
 
@@ -988,7 +987,7 @@ export default function LandingPage() {
                   </div>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1.5 border border-emerald-500/30">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>EN VIVO</span>
+                    <span>DEMO</span>
                   </span>
                 </div>
 
@@ -1020,10 +1019,10 @@ export default function LandingPage() {
                     <div className="absolute inset-0 bg-rose-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center animate-fade-in z-20">
                       <AlertTriangle className="w-8 h-8 text-rose-400 animate-bounce mb-2" />
                       <strong className="text-xs font-bold text-rose-200 uppercase tracking-wider font-mono">
-                        ALERTA DE MANIPULACIÓN DETECTADA
+                        CAMBIO DETECTADO
                       </strong>
                       <p className="text-[11px] text-rose-300 mt-1 leading-tight">
-                        Firma electrónica X.509 invalida la alteración. El documento legal original prevalece.
+                        La huella de la foto editada no coincide con la sellada.
                       </p>
                     </div>
                   )}
@@ -1032,10 +1031,10 @@ export default function LandingPage() {
                     <div className="absolute inset-0 bg-emerald-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center animate-fade-in z-20">
                       <ShieldCheck className="w-8 h-8 text-emerald-400 mb-2" />
                       <strong className="text-xs font-bold text-emerald-200 uppercase tracking-wider font-mono">
-                        INMUTABILIDAD RATIFICADA
+                        ORIGINAL VERIFICADO
                       </strong>
                       <p className="text-[11px] text-emerald-300 mt-1 leading-tight">
-                        Hash SHA-256 contrastado con el sello notarial TSA RFC 3161 sin desviaciones.
+                        La huella SHA-256 coincide con la del sello de tiempo RFC 3161.
                       </p>
                     </div>
                   )}
@@ -1056,7 +1055,7 @@ export default function LandingPage() {
                     <span className="font-mono text-[11px]">Expediente: #INC-8821</span>
                     <span className="text-emerald-400 text-[11px] font-bold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Firma Pericial X.509</span>
+                      <span>Firma X.509</span>
                     </span>
                   </div>
 
@@ -1091,20 +1090,20 @@ export default function LandingPage() {
           {/* Metric Highlights Ribbon (Full-Width Glass Deck) */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mt-12 pt-8 border-t border-slate-200/80">
             <div className="p-4 rounded-2xl glass-card-3d border border-white/80 shadow-xs text-center">
-              <span className="font-heading font-extrabold text-2xl sm:text-3xl text-blue-600 block">-85%</span>
-              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Tiempo de peritaje</span>
+              <span className="font-heading font-extrabold text-2xl sm:text-3xl text-blue-600 block">SHA-256</span>
+              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Huella de cada foto</span>
             </div>
             <div className="p-4 rounded-2xl glass-card-3d border border-white/80 shadow-xs text-center">
-              <span className="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-600 block">0%</span>
-              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Disputas desestimadas</span>
+              <span className="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-600 block">RFC 3161</span>
+              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Sello de tiempo externo</span>
             </div>
             <div className="p-4 rounded-2xl glass-card-3d border border-white/80 shadow-xs text-center">
-              <span className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 block">100%</span>
-              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Cobertura offline</span>
+              <span className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 block">Sin red</span>
+              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Captura en campo</span>
             </div>
             <div className="p-4 rounded-2xl glass-card-3d border border-white/80 shadow-xs text-center">
               <span className="font-heading font-extrabold text-2xl sm:text-3xl text-sky-600 block">1 Clic</span>
-              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Dictamen PDF oficial</span>
+              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">Acta en PDF firmada</span>
             </div>
           </div>
 
@@ -1124,14 +1123,14 @@ export default function LandingPage() {
                   <span className="w-3 h-3 rounded-full bg-amber-400 inline-block shadow-xs"></span>
                   <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block shadow-xs"></span>
                   <span className="text-xs font-semibold text-slate-600 ml-2 hidden sm:inline-block font-mono">
-                    CheckIt 3D Architecture • Expediente Notarial #EXP-2026-904
+                    CheckIt • Expediente de ejemplo
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50/90 px-3 py-1 rounded-full border border-emerald-200 shadow-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Sello Notarial Certificado</span>
+                    <span>Demostración</span>
                   </div>
 
                   {/* Playback Controls */}
@@ -1177,7 +1176,7 @@ export default function LandingPage() {
                 {/* Subtle Glass Overlay Watermark */}
                 <div className="absolute top-4 left-4 pointer-events-none z-10 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/75 backdrop-blur-md border border-white/80 text-xs font-semibold text-slate-800 shadow-sm">
                   <ShieldCheck className="w-4 h-4 text-blue-600" />
-                  <span>Flujo Pericial 3D Inmutable</span>
+                  <span>Recorrido de una inspección</span>
                 </div>
 
                 {/* Video Progress Bar Line */}
@@ -1268,8 +1267,7 @@ export default function LandingPage() {
               ¿Por qué las inspecciones tradicionales fallan?
             </h2>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              El 40% de los partes con fotos enviadas por WhatsApp se desestiman en siniestros y disputas de fianza
-              por falta de trazabilidad temporal y alterabilidad de los metadatos EXIF.
+              Una foto enviada por WhatsApp es fácil de discutir: no demuestra cuándo se hizo ni que nadie la haya editado.
             </p>
           </div>
 
@@ -1299,9 +1297,9 @@ export default function LandingPage() {
                       ✕
                     </span>
                     <div>
-                      <strong className="text-slate-900 text-sm block">Fotos editables sin validez:</strong>
+                      <strong className="text-slate-900 text-sm block">Fotos fáciles de discutir:</strong>
                       <span className="text-xs text-slate-600">
-                        Cualquier persona puede editar la fecha y hora de una foto en su teléfono. Las aseguradoras las desestiman sistemáticamente.
+                        La fecha y la hora de una foto se pueden cambiar en el propio teléfono, y la otra parte puede cuestionarla.
                       </span>
                     </div>
                   </div>
@@ -1334,7 +1332,7 @@ export default function LandingPage() {
 
               <div className="mt-8 pt-6 border-t border-rose-200/70 text-xs font-semibold text-rose-700 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
-                <span>Resultado: Pérdida económica por fianzas no cobradas y siniestros desestimados.</span>
+                <span>Resultado: discusiones que acaban costando dinero por falta de pruebas.</span>
               </div>
             </div>
 
@@ -1353,10 +1351,10 @@ export default function LandingPage() {
                 </div>
 
                 <h3 className="font-heading font-bold text-2xl text-slate-900 mb-3">
-                  Notario Digital Automatizado B2B
+                  Fotos con Fecha e Integridad Comprobables
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-8">
-                  Cero disputas: cada fotografía y observación queda sellada in situ con plena fuerza probatoria y validez jurídica.
+                  Cada fotografía lleva su huella y un sello de tiempo externo, y cualquiera puede comprobarlos después.
                 </p>
 
                 <div className="space-y-4">
@@ -1365,9 +1363,9 @@ export default function LandingPage() {
                       ✓
                     </span>
                     <div>
-                      <strong className="text-slate-900 text-sm block">Sello de Fecha y Hora Inmutable (RFC 3161):</strong>
+                      <strong className="text-slate-900 text-sm block">Sello de Fecha y Hora (RFC 3161):</strong>
                       <span className="text-xs text-slate-600">
-                        Certificado por una autoridad de tiempo oficial. Ninguna aseguradora o plataforma puede cuestionar cuándo se tomó la foto.
+                        Lo emite una autoridad de sellado externa, no CheckIt. Acredita que la foto ya existía en ese momento.
                       </span>
                     </div>
                   </div>
@@ -1377,9 +1375,9 @@ export default function LandingPage() {
                       ✓
                     </span>
                     <div>
-                      <strong className="text-slate-900 text-sm block">Dictamen PDF Pericial Firmado al Instante:</strong>
+                      <strong className="text-slate-900 text-sm block">Acta en PDF Firmada:</strong>
                       <span className="text-xs text-slate-600">
-                        En cuanto el operario finaliza la visita, el documento PDF firmado con certificado X.509 se emite automáticamente.
+                        Cuando el técnico completa la visita, el gestor descarga desde el panel el PDF con firma digital X.509.
                       </span>
                     </div>
                   </div>
@@ -1389,9 +1387,9 @@ export default function LandingPage() {
                       ✓
                     </span>
                     <div>
-                      <strong className="text-slate-900 text-sm block">Modo Offline-First Certificado:</strong>
+                      <strong className="text-slate-900 text-sm block">Captura sin Conexión:</strong>
                       <span className="text-xs text-slate-600">
-                        Tecnología local segura: encripta y sella las fotos en memoria protegida y sincroniza al recuperar cobertura.
+                        Las fotos se guardan en el móvil con su huella y se suben al recuperar la cobertura. El sello de tiempo se añade al recibirlas.
                       </span>
                     </div>
                   </div>
@@ -1400,7 +1398,7 @@ export default function LandingPage() {
 
               <div className="mt-8 pt-6 border-t border-slate-200 text-xs font-semibold text-emerald-700 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Resultado: 100% de disputas ganadas y tranquilidad jurídica absoluta para tus activos.</span>
+                <span>Resultado: una prueba que la otra parte puede comprobar, no solo creer.</span>
               </div>
             </div>
           </div>
@@ -1451,7 +1449,7 @@ export default function LandingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Notificación inmediata al técnico</span>
+                    <span>Checklist por tipo de inmueble</span>
                   </div>
                 </div>
               </div>
@@ -1479,7 +1477,7 @@ export default function LandingPage() {
                   Captura Guiada & Sellado
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  El operario realiza la revisión con el móvil. La app calcula el hash SHA-256 in situ y superpone la foto de check-in.
+                  El operario realiza la revisión con el móvil. La app le guía por el checklist y calcula la huella SHA-256 de cada foto.
                 </p>
 
                 <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/70 text-xs space-y-2 text-slate-600">
@@ -1489,7 +1487,7 @@ export default function LandingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Blindaje digital antes de subir</span>
+                    <span>Huella calculada antes de subir</span>
                   </div>
                 </div>
               </div>
@@ -1511,29 +1509,29 @@ export default function LandingPage() {
                 </div>
 
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 block mb-1 font-mono">
-                  Certificación Oficial
+                  Acta Firmada
                 </span>
                 <h3 className="font-heading font-bold text-xl text-slate-900 mb-3">
-                  Sello Notarial y Dictamen PDF
+                  Sello de Tiempo y Acta en PDF
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  El sistema estampa la firma digital pericial X.509 y el fechado RFC 3161, entregando un informe vinculante.
+                  El sistema añade la firma digital X.509 y el sello de tiempo RFC 3161 al acta que descarga el gestor.
                 </p>
 
                 <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/70 text-xs space-y-2 text-slate-600">
                   <div className="flex items-center gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Sello visible en el PDF</span>
+                    <span>Firma visible en el PDF</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Enlace QR de verificación pública</span>
+                    <span>Página pública de verificación</span>
                   </div>
                 </div>
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-emerald-600 flex items-center justify-between">
-                <span>Documento Vinculante</span>
+                <span>Acta Verificable</span>
                 <Award className="w-4 h-4" />
               </div>
             </div>
@@ -1588,7 +1586,7 @@ export default function LandingPage() {
                 }`}
               >
                 <Award className="w-4 h-4 flex-shrink-0" />
-                <span>Para el Peritaje (PDF)</span>
+                <span>El Acta (PDF)</span>
               </button>
             </div>
 
@@ -1617,7 +1615,7 @@ export default function LandingPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Descarga de informes con 1 clic:</strong> PDF oficial firmado listo para enviar.</span>
+                    <span><strong>Descarga de informes con 1 clic:</strong> PDF firmado listo para enviar.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">✓</span>
@@ -1683,22 +1681,21 @@ export default function LandingPage() {
                   Diseñado para Operar en Zonas Sin Cobertura
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Botones táctiles grandes, flujo guiado paso a paso y total independencia de la conexión a internet.
-                  El operario toma la foto y el sistema encripta y calcula el hash de inmediato.
+                  Botones grandes y un checklist paso a paso. El técnico hace la foto aunque no haya cobertura y la app calcula su huella en el momento.
                 </p>
 
                 <div className="space-y-3 text-sm text-slate-700">
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Modo 100% Offline:</strong> Guarda evidencias en memoria blindada.</span>
+                    <span><strong>Captura sin conexión:</strong> Las fotos esperan en el móvil hasta que vuelve la red.</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold">…</span>
+                    <span><strong>Próximamente, cámara ghosting:</strong> Superpondrá la foto de entrada al hacer la de salida.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Cámara Ghosting:</strong> Superpone el encuadre de check-in vs check-out.</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Sellado In Situ:</strong> La foto no puede modificarse tras el clic.</span>
+                    <span><strong>Huella al momento:</strong> Si la foto cambia después, se detecta.</span>
                   </div>
                 </div>
               </div>
@@ -1709,7 +1706,7 @@ export default function LandingPage() {
                   <div className="rounded-[2rem] bg-white overflow-hidden p-4 space-y-4">
                     <div className="flex items-center justify-between text-[10px] text-slate-400 font-semibold px-2">
                       <span>09:41</span>
-                      <span className="text-emerald-600 font-bold">● Modo Offline Seguro</span>
+                      <span className="text-emerald-600 font-bold">● Sin conexión</span>
                     </div>
 
                     <div className="space-y-1">
@@ -1719,14 +1716,14 @@ export default function LandingPage() {
 
                     <div className="h-44 rounded-xl bg-slate-800 flex flex-col items-center justify-center text-slate-300 relative overflow-hidden">
                       <Eye className="w-8 h-8 text-blue-400 mb-1" />
-                      <span className="text-[11px] font-medium text-slate-200">Encuadre Criptográfico</span>
-                      <span className="text-[9px] text-slate-400 mt-1">GPS & Timestamp activos</span>
+                      <span className="text-[11px] font-medium text-slate-200">Foto del checklist</span>
+                      <span className="text-[9px] text-slate-400 mt-1">Huella SHA-256 al guardar</span>
                     </div>
 
                     <div className="space-y-2">
                       <button className="w-full py-3 px-4 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm whitespace-nowrap flex-shrink-0">
                         <Smartphone className="w-4 h-4 flex-shrink-0" />
-                        <span>Disparar y Sellar Hash</span>
+                        <span>Hacer Foto</span>
                       </button>
                       <button className="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-center whitespace-nowrap flex-shrink-0">
                         <span>Completar Inspección</span>
@@ -1738,34 +1735,33 @@ export default function LandingPage() {
             </div>
           )}
 
-          {/* Tab 3: Vista Informe Pericial */}
+          {/* Tab 3: Vista del acta */}
           {activeTourTab === "informe" && (
             <div className="glass-panel-3d rounded-3xl p-6 sm:p-10 border border-white shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in">
               <div className="lg:col-span-5 space-y-5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                   <Award className="w-3.5 h-3.5" />
-                  <span>Informe Pericial Oficial</span>
+                  <span>Acta de Inspección</span>
                 </div>
                 <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
-                  Validez Jurídica para Juzgados y Aseguradoras
+                  Un Documento que se Puede Comprobar
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  El entregable final es un dictamen pericial estructurado que incorpora una firma
-                  digital visible con certificado corporativo X.509, sello de tiempo notarial RFC 3161 y código QR de auditoría pública.
+                  El resultado es un acta con las fotos, sus huellas, el sello de tiempo RFC 3161 y una firma digital X.509 visible. Es admisible como prueba; su valor lo decide quien juzga el caso.
                 </p>
 
                 <div className="space-y-3 text-sm text-slate-700">
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Inalterabilidad garantizada:</strong> Imposible modificar fotos o textos.</span>
+                    <span><strong>Cambios detectables:</strong> Si alguien modifica el documento, la firma deja de ser válida.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Firma visible con sello:</strong> Reconocida por peritos de seguros.</span>
+                    <span><strong>Firma visible:</strong> Se valida con cualquier lector de PDF compatible.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span><strong>Auditoría abierta:</strong> Cualquier parte puede auditar el hash.</span>
+                    <span><strong>Verificación abierta:</strong> Quien tenga el acta puede comprobar las fotos sin cuenta.</span>
                   </div>
                 </div>
               </div>
@@ -1778,7 +1774,7 @@ export default function LandingPage() {
                       C
                     </div>
                     <span className="font-heading font-extrabold text-xs text-slate-900 uppercase tracking-wider">
-                      Dictamen Pericial Oficial
+                      Acta de Inspección
                     </span>
                   </div>
                   <span className="text-[10px] font-mono text-slate-400">Pág. 1 de 4</span>
@@ -1790,14 +1786,14 @@ export default function LandingPage() {
                     <strong className="text-slate-800">Paseo de la Castellana 184 • Madrid</strong>
                   </div>
                   <div className="p-2.5 rounded bg-slate-50 border border-slate-200">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Conclusión Pericial:</span>
-                    <span className="text-slate-700">Evidencias fotográficas selladas e inalteradas. Daño imputable a siniestro.</span>
+                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Resultado:</span>
+                    <span className="text-slate-700">Fotos con huella y sello de tiempo. Checklist completado.</span>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-emerald-800 block">Sello Digital Notarial</span>
+                    <span className="text-xs font-bold text-emerald-800 block">Firma y sello de tiempo</span>
                     <span className="text-[10px] text-emerald-700">Certificado X.509 • Sello de Tiempo RFC 3161</span>
                   </div>
                   <ShieldCheck className="w-6 h-6 text-emerald-600" />
@@ -1816,10 +1812,10 @@ export default function LandingPage() {
               Impacto en Tu Cuenta de Resultados
             </span>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
-              Calculadora de Pérdidas Evitadas y ROI
+              Calculadora de Importe en Disputa
             </h2>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              Selecciona tu sector: adaptamos las variables numéricas, las pérdidas operativas típicas y las soluciones periciales que CheckIt activa para blindar tu balance.
+              Elige tu sector y ajusta las cifras con tus datos. Es una estimación orientativa: ninguna herramienta garantiza ganar una disputa.
             </p>
           </div>
 
@@ -1867,7 +1863,7 @@ export default function LandingPage() {
               </div>
 
               <span className="text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200 whitespace-nowrap self-start sm:self-center">
-                Algoritmo de Amortización Dinámica
+                Estimación orientativa
               </span>
             </div>
 
@@ -1942,7 +1938,7 @@ export default function LandingPage() {
 
                 <div className="space-y-2">
                   <span className="text-xs uppercase font-mono font-bold tracking-wider text-emerald-400 block">
-                    Ahorro Anual Estimado ({currentRoiSector.shortName})
+                    Importe Anual en Disputa ({currentRoiSector.shortName})
                   </span>
                   <div className="text-4xl sm:text-5xl font-heading font-extrabold text-white tracking-tight">
                     {totalSaved.toLocaleString("es-ES")}€
@@ -1958,9 +1954,9 @@ export default function LandingPage() {
                     <strong className="text-white font-mono">{totalSaved.toLocaleString("es-ES")}€ / año</strong>
                   </div>
                   <div className="flex justify-between text-slate-300">
-                    <span>Retorno de inversión:</span>
+                    <span>Frente al coste estimado de CheckIt:</span>
                     <span className="text-emerald-400 font-bold font-mono whitespace-nowrap">
-                      Se amortiza {paybackMultiplier} {paybackMultiplier === 1 ? "vez" : "veces"} al año
+                      {paybackMultiplier} {paybackMultiplier === 1 ? "vez" : "veces"} el coste anual
                     </span>
                   </div>
                 </div>
@@ -1979,13 +1975,13 @@ export default function LandingPage() {
             <div className="pt-8 border-t border-slate-200/80">
               <div className="text-center max-w-2xl mx-auto mb-8">
                 <span className="text-xs uppercase font-mono font-bold tracking-wider text-blue-600 block mb-1">
-                  Anatomía del Ahorro • Sector {currentRoiSector.name}
+                  De la Pérdida a la Prueba • Sector {currentRoiSector.name}
                 </span>
                 <h3 className="font-heading font-extrabold text-2xl text-slate-900">
-                  ¿Qué pérdidas sufres hoy y cómo las neutraliza CheckIt?
+                  ¿Qué problemas tienes hoy y cómo ayuda CheckIt?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Ejemplos reales contrastados de la operativa diaria en {currentRoiSector.shortName.toLowerCase()}.
+                  Ejemplos habituales de la operativa diaria en {currentRoiSector.shortName.toLowerCase()}.
                 </p>
               </div>
 
@@ -2029,7 +2025,7 @@ export default function LandingPage() {
 
                   <div className="mt-5 pt-3 border-t border-rose-100 text-[11px] text-rose-700 font-semibold flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <span>Sin una prueba digital certificada, estas disputas se asumen como pérdida directa de balance.</span>
+                    <span>Sin una prueba verificable, estas disputas suelen acabar costando dinero.</span>
                   </div>
                 </div>
 
@@ -2046,7 +2042,7 @@ export default function LandingPage() {
                         </strong>
                       </div>
                       <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                        Blindaje Pericial CheckIt
+                        Con CheckIt
                       </span>
                     </div>
 
@@ -2073,9 +2069,9 @@ export default function LandingPage() {
                   <div className="mt-5 pt-3 border-t border-emerald-100 text-[11px] text-emerald-800 font-semibold flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Firma cualificada eIDAS + RFC 3161 incorporada en cada dictamen.</span>
+                      <span>Firma digital X.509 y sello de tiempo RFC 3161 en cada acta.</span>
                     </div>
-                    <span className="font-mono text-emerald-700 font-bold">100% Inalterable</span>
+                    <span className="font-mono text-emerald-700 font-bold">Verificable</span>
                   </div>
                 </div>
               </div>
@@ -2084,7 +2080,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── 6. SIMULADOR VISUAL DE CERTIFICACIÓN NOTARIAL ── */}
+      {/* ── 6. SIMULADOR VISUAL DEL SELLADO ── */}
       <section id="simulador" className="py-20 relative z-10 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -2092,11 +2088,10 @@ export default function LandingPage() {
               Pruébalo Tú Mismo en 1 Clic
             </span>
             <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
-              Simulador Visual de Certificación Notarial
+              Simulador Visual del Sellado
             </h2>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              Selecciona un caso de prueba o sube tu propia fotografía. Mira cómo CheckIt estampa
-              instantáneamente el sello de inmutabilidad y emite el dictamen pericial.
+              Elige un caso o una foto tuya para ver cómo queda una evidencia. Es una demostración: la imagen no sale de tu dispositivo y no se emite ningún sello.
             </p>
           </div>
 
@@ -2106,7 +2101,7 @@ export default function LandingPage() {
               <div className="lg:col-span-5 space-y-6">
                 <div>
                   <label className="block text-xs font-bold uppercase text-slate-500 mb-3 tracking-wider font-mono">
-                    1. Elige un caso de prueba o sube tu foto:
+                    1. Elige un caso de prueba o una foto tuya:
                   </label>
 
                   <div className="space-y-2.5">
@@ -2143,9 +2138,9 @@ export default function LandingPage() {
                   >
                     <UploadCloud className="w-8 h-8 text-blue-500 group-hover:scale-110 transition-transform mb-2" />
                     <span className="text-xs font-bold text-slate-800">
-                      Sube cualquier foto desde tu dispositivo
+                      Elige una foto de tu dispositivo
                     </span>
-                    <span className="text-[11px] text-slate-500">JPG, PNG (calcula el hash en el acto)</span>
+                    <span className="text-[11px] text-slate-500">JPG o PNG (solo se muestra aquí, no se sube)</span>
                     <input
                       id="interactive-file-upload"
                       type="file"
@@ -2165,7 +2160,7 @@ export default function LandingPage() {
                       <CheckItEmblem className="w-9 h-9" glow={false} />
                       <div>
                         <span className="text-xs font-extrabold text-slate-900 block font-heading">
-                          CERTIFICADO OFICIAL CHECKIT
+                          EJEMPLO DE EVIDENCIA CHECKIT
                         </span>
                         <span className="text-[10px] text-slate-500 font-mono">
                           EXPEDIENTE: {selectedIncident.id} • HASH SHA-256
@@ -2174,7 +2169,7 @@ export default function LandingPage() {
                     </div>
                     <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-mono border border-emerald-300 flex items-center gap-1.5 shadow-xs">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>BLINDADO</span>
+                      <span>EJEMPLO</span>
                     </span>
                   </div>
 
@@ -2184,7 +2179,7 @@ export default function LandingPage() {
                       <div className="py-12 text-center space-y-3">
                         <RefreshCw className="w-8 h-8 text-blue-600 animate-spin mx-auto" />
                         <p className="text-xs font-bold text-slate-700">
-                          Checky está calculando el Hash SHA-256 y estampando el Sello Notarial RFC 3161...
+                          Checky está preparando el ejemplo...
                         </p>
                       </div>
                     ) : (
@@ -2202,13 +2197,13 @@ export default function LandingPage() {
                             </p>
                           </div>
                           <div className="w-14 h-14 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 shadow-inner">
-                            <QrCode className="w-8 h-8 text-slate-700" />
+                            <FileCheck className="w-8 h-8 text-slate-700" />
                           </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                           <div>
-                            <span className="text-[10px] text-slate-400 block font-medium">Fecha y Hora Certificada:</span>
+                            <span className="text-[10px] text-slate-400 block font-medium">Fecha y Hora:</span>
                             <strong className="text-slate-800">{selectedIncident.date}</strong>
                           </div>
                           <div>
@@ -2217,7 +2212,7 @@ export default function LandingPage() {
                           </div>
                         </div>
 
-                        {/* Stamp of Legal Validity with 3D Notary Seal */}
+                        {/* Sello ilustrativo */}
                         <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-50 via-sky-50/50 to-blue-50/50 border border-emerald-200 flex items-center justify-between gap-3 shadow-xs">
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-xl bg-emerald-600/15 border border-emerald-300 flex items-center justify-center shrink-0">
@@ -2231,7 +2226,7 @@ export default function LandingPage() {
                                 {selectedIncident.legalProof}
                               </span>
                               <span className="text-[10px] text-slate-500 font-mono mt-0.5 block">
-                                Verificado y blindado por Checky Bot • Licencia TSA #2026-X509
+                                Ejemplo ilustrativo, sin valor probatorio
                               </span>
                             </div>
                           </div>
@@ -2248,19 +2243,19 @@ export default function LandingPage() {
 
                   {/* Bottom Footer Note */}
                   <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-                    <span>Validez ante Juzgados y Aseguradoras</span>
-                    <span className="font-semibold text-blue-600 font-mono">RFC 3161 Imparcial</span>
+                    <span>Demostración, no es un documento real</span>
+                    <span className="font-semibold text-blue-600 font-mono">RFC 3161</span>
                   </div>
 
-                  {/* Download Official Certificate Action */}
+                  {/* Cómo se obtiene el acta */}
                   <button
                     onClick={() => {
-                      alert(`Descargando dictamen pericial ${selectedIncident.id} con firma digital X.509 y sello de tiempo RFC 3161...`);
+                      alert(`Esto es una demostración: no se genera ningún documento. En CheckIt, el gestor descarga el acta firmada desde su panel.`);
                     }}
                     className="w-full mt-4 py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-blue-600/25 hover:shadow-lg transition-all active:scale-[0.99] whitespace-nowrap flex-shrink-0"
                   >
                     <FileDown className="w-4 h-4 flex-shrink-0" />
-                    <span>Descargar Dictamen Pericial Certificado (PDF)</span>
+                    <span>Cómo se obtiene el acta (PDF)</span>
                   </button>
                 </div>
               </div>
@@ -2293,7 +2288,7 @@ export default function LandingPage() {
                 Socimis e Inmobiliarias
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Auditorías en entradas y salidas de inquilinos para retener fianzas justificadas sin discusiones.
+                Inspecciones de entrada y salida para justificar las retenciones de fianza.
               </p>
             </div>
 
@@ -2305,7 +2300,7 @@ export default function LandingPage() {
                 Aseguradoras y Peritos
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Pruebas irrefutables de siniestros para acelerar la indemnización y erradicar fraudes.
+                Fotos de siniestros con fecha e integridad comprobables.
               </p>
             </div>
 
@@ -2317,7 +2312,7 @@ export default function LandingPage() {
                 Constructoras y Reformas
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Certificación de fin de obra y entrega de llaves protegida frente a reclamaciones posteriores.
+                Documentación de fin de obra y entrega de llaves ante posibles reclamaciones.
               </p>
             </div>
 
@@ -2417,9 +2412,9 @@ export default function LandingPage() {
 
 
             <div className="flex items-center gap-4 text-slate-400 text-[11px]">
-              <span>Plataforma B2B Enterprise</span>
+              <span>Plataforma B2B</span>
               <span>•</span>
-              <span>Inmutabilidad Probatoria</span>
+              <span>Pruebas verificables</span>
               <span>•</span>
               <span>React 19 & Django</span>
             </div>

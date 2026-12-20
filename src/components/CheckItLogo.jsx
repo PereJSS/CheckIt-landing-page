@@ -137,7 +137,7 @@ export default function CheckItLogo({
         </div>
         {showSubtitle && (
           <span className="text-[11px] text-slate-500 font-medium hidden 2xl:inline-block tracking-normal mt-0.5 whitespace-nowrap">
-            Inmutabilidad y Validez Legal en Cada Inspección
+            Pruebas Admisibles y Verificables en Cada Inspección
           </span>
         )}
       </div>

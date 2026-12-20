@@ -7,7 +7,6 @@ import {
   Sparkles,
   Lock,
   Clock,
-  MapPin,
   CheckCircle2,
   FileCheck2,
   Play,
@@ -83,10 +82,10 @@ export default function ForensicScannerHero({ onCertifyAction }) {
         <div className="flex items-center gap-3">
           <div className="px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/90 text-[11px] font-heading font-extrabold text-blue-900 tracking-wider flex items-center gap-2 shadow-xs whitespace-nowrap flex-shrink-0">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>ESCANEO FORENSE EN TIEMPO REAL</span>
+            <span>DEMOSTRACIÓN INTERACTIVA</span>
           </div>
           <span className="text-xs text-slate-500 hidden md:inline-block leading-relaxed">
-            Desliza el haz pericial para comparar una foto común frente a la prueba pericial inalterable.
+            Desliza el láser para comparar una foto común con una foto sellada.
           </span>
         </div>
 
@@ -141,10 +140,10 @@ export default function ForensicScannerHero({ onCertifyAction }) {
                 </span>
               </div>
               <p className="text-[11px] text-slate-300 leading-tight">
-                Metadatos EXIF modificables. Sin sello temporal TSA ni geolocalización protegida.
+                Metadatos EXIF modificables. Sin huella ni sello de tiempo.
               </p>
               <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[10px] font-mono font-semibold">
-                <span>✕ Desestimable en juicio</span>
+                <span>✕ Fácil de discutir</span>
               </div>
             </div>
           </div>
@@ -180,7 +179,7 @@ export default function ForensicScannerHero({ onCertifyAction }) {
             <div className="absolute top-4 right-4 z-10 max-w-[270px] sm:max-w-sm p-3.5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-cyan-400/60 shadow-2xl text-right pointer-events-none">
               <div className="flex items-center justify-end gap-2 mb-1.5">
                 <span className="text-[11px] font-extrabold text-cyan-300 uppercase tracking-wider font-mono">
-                  Expediente Pericial CheckIt
+                  Evidencia CheckIt
                 </span>
                 <ShieldCheck className="w-4 h-4 text-cyan-400" />
               </div>
@@ -188,7 +187,7 @@ export default function ForensicScannerHero({ onCertifyAction }) {
               <div className="space-y-1 text-[11px] font-mono text-slate-300">
                 <div className="flex items-center justify-end gap-1.5 text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span className="font-bold">100% Inalterable (eIDAS & Ley 59/2003)</span>
+                  <span className="font-bold">Huella y sello comprobables</span>
                 </div>
                 <div className="flex items-center justify-end gap-1.5 text-cyan-200">
                   <Lock className="w-3 h-3 text-cyan-400" />
@@ -198,10 +197,6 @@ export default function ForensicScannerHero({ onCertifyAction }) {
                   <Clock className="w-3 h-3 text-cyan-400" />
                   <span>TSA RFC 3161 • 14:22:08 UTC</span>
                 </div>
-                <div className="flex items-center justify-end gap-1.5 text-slate-400">
-                  <MapPin className="w-3 h-3 text-cyan-400" />
-                  <span>GPS: 40.4530°N, 3.6883°W (±2m)</span>
-                </div>
               </div>
             </div>
 
@@ -209,18 +204,18 @@ export default function ForensicScannerHero({ onCertifyAction }) {
             <div className="absolute bottom-5 right-5 z-20 flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-cyan-400/50 shadow-2xl animate-fade-in pointer-events-none">
               <img
                 src={`${import.meta.env.BASE_URL}crypto_seal.png`}
-                alt="Sello Notarial CheckIt"
+                alt="Sello de CheckIt"
                 className="w-14 h-14 sm:w-16 sm:h-16 object-contain filter drop-shadow-[0_0_16px_rgba(6,182,212,0.6)] animate-pulse"
               />
               <div className="text-left">
                 <span className="text-[10px] uppercase font-bold text-cyan-400 font-mono block">
-                  SELLO NOTARIAL DIGITAL
+                  HUELLA Y SELLO DE TIEMPO
                 </span>
                 <span className="text-xs font-extrabold text-white font-heading block">
-                  Certificado Dictamen X.509
+                  Acta con Firma X.509
                 </span>
                 <span className="text-[10px] text-emerald-400 font-mono block">
-                  ✓ Válido ante Juzgado y Aseguradora
+                  ✓ Comprobable por terceros
                 </span>
               </div>
             </div>
@@ -273,7 +268,7 @@ export default function ForensicScannerHero({ onCertifyAction }) {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs font-semibold transition-all hover:scale-105 whitespace-nowrap flex-shrink-0"
             >
               <Zap className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Abrir Certificador en Vivo</span>
+              <span>Abrir el Simulador</span>
             </a>
 
           </div>

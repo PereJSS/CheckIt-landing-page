@@ -49,7 +49,7 @@ function playForensicChime() {
 export default function CheckyMascot({
   size = "md",
   showSpeech = true,
-  speechText = "¡Hola! Soy Checky. Arrastra el láser pericial para ver cómo blindo esta foto en 12ms.",
+  speechText = "¡Hola! Soy Checky. Arrastra el láser para ver qué añade CheckIt a una foto.",
   onTriggerScan = null,
   isScanning = false,
   className = "",
@@ -87,7 +87,7 @@ export default function CheckyMascot({
               <div className="flex items-center justify-between gap-2 mb-0.5">
                 <strong className="text-[11px] font-extrabold text-blue-900 font-heading uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap">
                   <Sparkles className="w-3.5 h-3.5 text-cyan-500" />
-                  Checky • Centinela Pericial
+                  Checky • Guía de CheckIt
                 </strong>
                 <button
                   type="button"
@@ -124,7 +124,7 @@ export default function CheckyMascot({
       <div
         onClick={handleClick}
         className="relative cursor-pointer transition-transform duration-300 active:scale-95 group"
-        title="¡Haz clic en Checky para activar una inspección pericial!"
+        title="¡Haz clic en Checky para ver una demostración!"
       >
         {/* Soft Ambient Anti-Gravity Cyan Glow */}
         <div
@@ -137,7 +137,7 @@ export default function CheckyMascot({
         <div className={`relative ${sizeClasses[size] || sizeClasses.md} animate-drone-hover`}>
           <img
             src={`${import.meta.env.BASE_URL}checky.png`}
-            alt="Checky - Centinela Pericial de CheckIt"
+            alt="Checky, la mascota de CheckIt"
             className={`w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(2,132,199,0.28)] transition-all duration-300 ${
               clicked ? "scale-110 rotate-3" : "group-hover:scale-105"
             }`}
