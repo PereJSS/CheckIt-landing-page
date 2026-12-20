@@ -42,6 +42,7 @@ import {
   Network,
   Calculator,
   MapPin,
+  Mail,
   ShieldAlert
 } from "lucide-react";
 
@@ -54,6 +55,12 @@ function GithubIcon({ className = "w-5 h-5" }) {
     </svg>
   );
 }
+
+// Contacto: abre el correo del visitante con el asunto y unas preguntas ya escritas
+const CONTACT_EMAIL = "pere.joan.sancho14@gmail.com";
+const DEMO_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Solicitud de demo de CheckIt")}&body=${encodeURIComponent(
+  "Hola:\n\nMe gustaría ver una demo de CheckIt.\n\nEmpresa:\nNúmero de inmuebles:\n\nGracias.",
+)}`;
 
 // ── ROI Multi-Sector Configuration & Tailored Industry Data ──
 const ROI_SECTORS = {
@@ -756,6 +763,13 @@ export default function LandingPage() {
         {mobileMenuOpen && (
           <div className="lg:hidden glass-panel-3d border-b border-slate-200 px-6 py-5 space-y-4">
             <a
+              href="#contacto"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-slate-700 font-medium hover:text-blue-600"
+            >
+              Solicitar una demo
+            </a>
+            <a
               href="#forensic-scanner"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-base font-semibold text-cyan-600"
@@ -796,7 +810,7 @@ export default function LandingPage() {
               onClick={() => setMobileMenuOpen(false)}
               className="block text-base font-medium text-slate-700 hover:text-blue-600"
             >
-              Calculadora ROI
+              Calculadora
             </a>
             <a
               href="#simulador"
@@ -897,6 +911,14 @@ export default function LandingPage() {
                   <ExternalLink className="w-4 h-4 text-cyan-200 flex-shrink-0" />
                   <span>Probar App</span>
                   <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                </a>
+
+                <a
+                  href={DEMO_MAILTO}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-md active:scale-95 whitespace-nowrap flex-shrink-0"
+                >
+                  <Mail className="w-4 h-4 text-cyan-300 flex-shrink-0" />
+                  <span>Solicitar una demo</span>
                 </a>
 
                 {/* Secondary Button: 3D Video Showcase */}
@@ -2316,6 +2338,24 @@ export default function LandingPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-64 bg-blue-600/10 blur-3xl pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Contacto */}
+          <div id="contacto" className="pb-12 mb-8 border-b border-slate-800 text-center scroll-mt-20">
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-tight mb-3">
+              ¿Quieres verlo con tus inmuebles?
+            </h2>
+            <p className="text-slate-300 text-base max-w-xl mx-auto leading-relaxed mb-6">
+              Escríbenos y te enseñamos CheckIt con un caso como el tuyo.
+            </p>
+            <a
+              href={DEMO_MAILTO}
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all shadow-lg active:scale-95"
+            >
+              <Mail className="w-5 h-5 flex-shrink-0" />
+              <span>Solicitar una demo</span>
+            </a>
+            <p className="mt-4 text-sm text-slate-300 break-all">{CONTACT_EMAIL}</p>
+          </div>
+
           {/* Bottom Footer Credits */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div className="flex items-center gap-3">
